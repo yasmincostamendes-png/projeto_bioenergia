@@ -1,0 +1,610 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    --primary: #2e7d32;
+    --primary-light: #4caf50;
+    --secondary: #1565c0;
+    --accent: #ffb300;
+    --background: #f8f9fa;
+    --surface: #ffffff;
+    --text: #212121;
+    --text-muted: #616161;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Configurações de Acessibilidade */
+    --font-scale: 100%;
+}
+
+/* Modo Alto Contraste */
+body.alto-contraste {
+    --primary: #00ff00;
+    --primary-light: #00ff00;
+    --secondary: #00ffff;
+    --accent: #ffff00;
+    --background: #000000;
+    --surface: #121212;
+    --text: #ffffff;
+    --text-muted: #dddddd;
+    --shadow: 0 0 2px #ffffff;
+}
+
+/* Cores Base Baseadas no Design System */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-scale);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Suporte à redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: -1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+    }
+}
+
+/* ==========================================================================
+   LAYOUT UTILITIES & ACCESSIBILITY
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.container-restrito { max-width: 800px; }
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--accent);
+    color: #000;
+    padding: 10px;
+    z-index: 1000;
+    transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+.barra-acessibilidade {
+    background-color: var(--text);
+    color: var(--surface);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 5px 5%;
+}
+.barra-acessibilidade button {
+    background: transparent;
+    border: 1px solid var(--surface);
+    color: var(--surface);
+    padding: 2px 8px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.divisor {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--text-muted), transparent);
+    margin: 40px 0;
+}
+
+/* ==========================================================================
+   COMPONENTES DE BOTÕES E SEÇÕES
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+.btn-secondary:hover {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+.btn-larga { width: 100%; text-align: center; margin-top: 20px;}
+
+.secao { padding: 60px 0; }
+.secao-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.secao-header h2 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   HEADER & NAVEGAÇÃO
+   ========================================================================== */
+.header-principal {
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: 15px 0;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { font-size: 1.4rem; }
+.text-accent { color: var(--primary); font-weight: 800;}
+.menu-toggle { display: none; background: transparent; border: none; font-size: 1.5rem; color: var(--primary); cursor: pointer; }
+.menu-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+.menu-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition);
+}
+.menu-links a:hover, .menu-links a:focus { color: var(--primary); }
+
+/* ==========================================================================
+   1. HERO SECTION & GALERIA
+   ========================================================================== */
+.hero-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, rgba(46,125,50,0.05) 0%, rgba(21,101,192,0.05) 100%);
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+.tag-pedagogica {
+    background-color: var(--accent);
+    color: #000;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 20px;
+}
+.hero-conteudo h1 {
+    font-size: 2.5rem;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+.hero-subtitulo {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+.hero-botoes {
+    display: flex;
+    gap: 15px;
+}
+
+.galeria-container {
+    position: relative;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.galeria-item {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+.galeria-item.ativa { display: block; }
+.galeria-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+.galeria-item figcaption {
+    padding: 15px;
+    background-color: var(--surface);
+    font-size: 0.95rem;
+    font-style: italic;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+.galeria-controles {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    pointer-events: none;
+}
+.galeria-controles button {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: var(--transition);
+}
+.galeria-controles button:hover { background: var(--primary); }
+
+/* ==========================================================================
+   2. CARDS GRIDS (DIAGNÓSTICO & SOLUÇÕES)
+   ========================================================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.card-dinamico {
+    background-color: var(--surface);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border-bottom: 4px solid var(--secondary);
+}
+.card-dinamico:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.card-dinamico .card-icone {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+.card-dinamico h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+.card-dinamico p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   3. EXPERIÊNCIA INTERATIVA (SIMULADOR)
+   ========================================================================== */
+.secao-interativa {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+}
+.simulador-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+.simulador-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.simulador-controles select, .simulador-controles input {
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--text-muted);
+    background-color: var(--background);
+    color: var(--text);
+    font-size: 1rem;
+}
+.simulador-resultado {
+    background-color: var(--background);
+    padding: 30px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.medidor-container {
+    background-color: rgba(0,0,0,0.1);
+    height: 25px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+.medidor-barra {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary));
+    transition: width 0.8s ease-out;
+}
+
+/* ==========================================================================
+   4. PANORAMA GERAL INDICADORES
+   ========================================================================== */
+.secao-panorama { background-color: var(--primary); color: var(--surface); }
+.panorama-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.indicador-item .num {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+}
+.indicador-item h3 { font-size: 1.2rem; margin: 5px 0; }
+.indicador-item p { opacity: 0.9; font-size: 0.9rem; }
+
+/* ==========================================================================
+   5. SISTEMA DE ABAS (IMPACTOS)
+   ========================================================================== */
+.abas-sistema { margin-top: 20px; }
+.abas-lista {
+    display: flex;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.abas-lista button {
+    background: transparent;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+.abas-lista button[aria-selected="true"] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: bold;
+}
+.aba-painel {
+    background-color: var(--surface);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: slideUp 0.4s ease;
+}
+.escondido { display: none; }
+
+/* ==========================================================================
+   6. CARROSSEL (ESTUDOS DE CASO)
+   ========================================================================== */
+.carrossel {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.carrossel-slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.carrossel-slide {
+    min-width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.carrossel-slide.ativa { opacity: 1; }
+.slide-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.slide-conteudo img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+.slide-texto { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+.slide-texto h3 { font-size: 1.8rem; color: var(--secondary); margin-bottom: 15px;}
+
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+.btn-prev { left: 0; }
+.btn-next { right: 0; }
+.carrossel-indicadores {
+    text-align: center;
+    padding: 15px 0;
+    background-color: var(--surface);
+}
+.indicador {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.2);
+    border: none;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.indicador.ativa { background-color: var(--primary); }
+
+/* ==========================================================================
+   7. MULTIMÍDIA & 9. ACORDEÃO (FAQ)
+   ========================================================================== */
+.multimidia-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.recursos-complementares {
+    background-color: var(--surface);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.lista-recursos { list-style: none; margin-top: 15px; }
+.lista-recursos li { margin-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px; }
+.badge-midia {
+    background-color: var(--secondary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.acordeao-item {
+    background-color: var(--surface);
+    margin-bottom: 10px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.acordeao-gatilho {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+}
+.acordeao-conteudo {
+    padding: 0 20px 20px 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ==========================================================================
+   10. REFLEXÃO & 11. RODAPÉ
+   ========================================================================== */
+.secao-reflexao {
+    background: linear-gradient(135deg, var(--primary) 0%, #1b5e20 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 0;
+}
+.secao-reflexao h2 { font-size: 2.2rem; margin-bottom: 15px; }
+.secao-reflexao p { max-width: 700px; margin: 0 auto; opacity: 0.9; font-size: 1.2rem;}
+
+.rodape-principal {
+    background-color: #1a1a1a;
+    color: #aeaeae;
+    padding: 40px 0 20px 0;
+    font-size: 0.9rem;
+}
+.rodape-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+}
+.rodape-col h4 { color: white; margin-bottom: 15px; }
+.redes-sociais a { color: var(--accent); margin-right: 15px; text-decoration: none; }
+.rodape-direitos { text-align: center; padding-top: 20px; font-size: 0.8rem; }
+
+/* ==========================================================================
+   ANIMAÇÕES
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE FIRST)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .menu-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--surface);
+        padding: 20px;
+        box-shadow: var(--shadow);
+    }
+    .menu-links.aberto { display: flex; }
+    .hero-grid, .simulador-container, .slide-conteudo, .multimidia-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-conteudo h1 { font-size: 1.8rem; }
+    .slide-conteudo img { height: 200px; min-height: auto; }
+}

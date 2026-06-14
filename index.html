@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioEnergia Escolar - O Poder do Biogás</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="barra-acessibilidade" role="complementary" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-alt-contraste" aria-label="Alternar Alto Contraste">🌓 Alto Contraste</button>
+        <button id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="header-principal">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="icon-logo">🌱</span> <strong>BioEnergia</strong><span class="text-accent">Escolar</span>
+            </div>
+            <nav id="nav-principal" aria-label="Menu Principal">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir Menu">☰</button>
+                <ul id="menu-links" class="menu-links">
+                    <li><a href="#diagnostico">Diagnóstico</a></li>
+                    <li><a href="#interatividade">Simulador</a></li>
+                    <li><a href="#panorama">Dados</a></li>
+                    <li><a href="#impactos">Impactos</a></li>
+                    <li><a href="#casos">Casos Reais</a></li>
+                    <li><a href="#solucoes">Soluções</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        
+        <section class="hero-section" aria-labelledby="hero-titulo">
+            <div class="container hero-grid">
+                <div class="hero-conteudo">
+                    <span class="tag-pedagogica">Investigação Científica e Ambiental</span>
+                    <h1 id="hero-titulo">O que fazer com as toneladas de resíduos que o campo produz todos os dias?</h1>
+                    <p class="hero-subtitulo">Descubra como fezes de animais e restos agrícolas deixam de ser passivos ambientais poluentes para se transformarem em energia limpa, biofertilizante e riqueza para o produtor rural através do biogás.</p>
+                    <div class="hero-botoes">
+                        <a href="#diagnostico" class="btn btn-primary">Entender o Problema</a>
+                        <a href="#solucoes" class="btn btn-secondary">Conhecer Soluções</a>
+                    </div>
+                </div>
+                <div class="hero-galeria" aria-label="Galeria Visual Educativa">
+                    <div class="galeria-container">
+                        <figure class="galeria-item ativa">
+                            <img src="vaca.png" alt="Propriedade rural sustentável com plantações e criação de gado organizados.">
+                            <figcaption>1. A agropecuária é vital, mas gera grande volume de resíduos orgânicos.</figcaption>
+                        </figure>
+                        <figure class="galeria-item">
+                            <img src="biodigestor.png" alt="Modelo de biodigestor rural em formato de lagoa revestida com lona escura inflada por gás.">
+                            <figcaption>2. Biodigestores tratam os resíduos e capturam os gases estufa.</figcaption>
+                        </figure>
+                        <figure class="galeria-item">
+                            <img src="biogas.png" alt="Lâmpada acesa sustentada por cabos modernos simbolizando energia limpa e renovável.">
+                            <figcaption>3. O biogás vira eletricidade e combustível limpo para o campo e a cidade.</figcaption>
+                        </figure>
+                        <div class="galeria-controles">
+                            <button id="prev-galeria" aria-label="Imagem Anterior">◀</button>
+                            <button id="next-galeria" aria-label="Próxima Imagem">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divisor">
+
+        <section id="diagnostico" class="secao" aria-labelledby="diagnostico-titulo">
+            <div class="container">
+                <div class="secao-header">
+                    <h2>Diagnóstico do Cenário Atual</h2>
+                    <p>Por que o gerenciamento de resíduos agropecuários tornou-se um dos maiores desafios do século?</p>
+                </div>
+                <div id="grid-diagnostico" class="cards-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="interatividade" class="secao secao-interativa" aria-labelledby="interativa-titulo">
+            <div class="container dasboard-simulador">
+                <div class="secao-header">
+                    <h2 id="interativa-titulo">Laboratório Virtual: O Biodigestor</h2>
+                    <p class="txt-simulador-desc">Tome decisões como um engenheiro ambiental! Escolha a biomassa disponível na fazenda escolar e teste a eficiência da produção de Biogás.</p>
+                </div>
+                
+                <div class="simulador-container">
+                    <div class="simulador-controles">
+                        <label for="select-biomassa"><strong>1. Selecione o tipo de Resíduo:</strong></label>
+                        <select id="select-biomassa">
+                            <option value="suino">Dejetos de Suínos (Alta umidade)</option>
+                            <option value="bovino">Dejetos de Bovinos (Muita fibra)</option>
+                            <option value="avicola">Cama de Aviário (Alto nitrogênio)</option>
+                            <option value="agricola">Restos de Culturas / Palhadas</option>
+                        </select>
+
+                        <label for="range-temperatura"><strong>2. Temperatura do Biodigestor: <span id="val-temp">35</span>°C</strong></label>
+                        <input type="range" id="range-temperatura" min="10" max="55" value="35">
+                        
+                        <button id="btn-simular" class="btn btn-primary">Ligar Biodigestor ⚡</button>
+                    </div>
+
+                    <div class="simulador-resultado" id="resultado-simulador" aria-live="polite">
+                        <h3>Painel de Controle de Gás</h3>
+                        <div class="medidor-container">
+                            <div class="medidor-barra" id="barra-gas"></div>
+                        </div>
+                        <p id="texto-resultado">Configure os parâmetros acima e ative o sistema para observar o rendimento de Metano ($CH_4$).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panorama" class="secao secao-panorama" aria-labelledby="panorama-titulo">
+            <div class="container">
+                <h2 id="panorama-titulo" class="sr-only">Panorama Geral em Números</h2>
+                <div id="grid-panorama" class="panorama-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="impactos" class="secao" aria-labelledby="impactos-titulo">
+            <div class="container">
+                <div class="secao-header">
+                    <h2 id="impactos-titulo">Os Múltiplos Impactos do Biogás</h2>
+                    <p>A substituição de fontes fósseis por biogás gera transformações sistêmicas em várias esferas.</p>
+                </div>
+
+                <div class="abas-sistema">
+                    <div class="abas-lista" role="tablist" aria-label="Perspectivas do Biogás">
+                        <button role="tab" aria-selected="true" aria-controls="painel-ambiental" id="aba-ambiental">Ambiental</button>
+                        <button role="tab" aria-selected="false" aria-controls="painel-economico" id="aba-economico" tabindex="-1">Econômico</button>
+                        <button role="tab" aria-selected="false" aria-controls="painel-social" id="aba-social" tabindex="-1">Social e Educacional</button>
+                    </div>
+
+                    <div id="painel-ambiental" class="aba-painel" role="tabpanel" aria-labelledby="aba-ambiental">
+                        <h3>Preservação dos Ecossistemas e do Clima</h3>
+                        <p>A biodigestaçâo anaeróbia evita a liberação direta de metano ($CH_4$) na atmosfera, gás cujo potencial de aquecimento global é cerca de 25 vezes maior que o do dióxido de carbono ($CO_2$). Além disso, protege os lençóis freáticos contra a contaminação por chorume e dejetos não tratados.</p>
+                    </div>
+                    <div id="painel-economico" class="aba-painel escondido" role="tabpanel" aria-labelledby="aba-economico">
+                        <h3>Redução de Custos e Nova Receita no Campo</h3>
+                        <p>O produtor rural deixa de comprar energia elétrica da rede concessionária e passa a produzi-la. O resíduo sólido estabilizado do processo (biofertilizante) substitui os caríssimos fertilizantes químicos NPK sintéticos, barateando o custo de produção de alimentos.</p>
+                    </div>
+                    <div id="painel-social" class="aba-painel escondido" role="tabpanel" aria-labelledby="aba-social">
+                        <h3>Saúde Coletiva e Consciência Ecológica</h3>
+                        <p>O saneamento rural reduz drasticamente a proliferação de vetores de doenças (como moscas e roedores) e diminui o odor desagradável nas comunidades vizinhas. Escolas agrícolas usam o biogás como laboratórios vivos de economia circular.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="casos" class="secao secao-carrossel" aria-labelledby="casos-titulo">
+            <div class="container">
+                <div class="secao-header">
+                    <h2 id="casos-titulo">Casos Reais e Estudos de Caso</h2>
+                    <p>Veja como propriedades reais pelo Brasil transformaram dejetos em progresso sustentável.</p>
+                </div>
+
+                <div class="carrossel" aria-roledescription="carousel" aria-label="Casos de Sucesso">
+                    <div class="carrossel-slides" id="carrossel-slides">
+                        <article class="carrossel-slide ativa" aria-roledescription="slide" aria-label="1 de 2">
+                            <div class="slide-conteudo">
+                                <img src="granja.png" alt="Suinocultura tecnológica integrada.">
+                                <div class="slide-texto">
+                                    <h3>Granja Colombari (Paraná)</h3>
+                                    <p>Pioneira no uso de dejetos de suínos para geração de energia elétrica distribuída. Com mais de 5 mil animais, a granja tornou-se autossuficiente e vende o excedente de energia para a rede elétrica convencional.</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="carrossel-slide" aria-roledescription="slide" aria-label="2 de 2">
+                            <div class="slide-conteudo">
+                                <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=600&q=80" alt="Vacas leiteiras em pasto verdejante.">
+                                <div class="slide-texto">
+                                    <h3>Cooperativa Agroindustrial de Toledo</h3>
+                                    <p>Central de bioenergia que reúne pequenos produtores de leite. Os dejetos bovinos são coletados em condomínio de biogás, gerando combustível biometano de alta pureza para frotas de tratores e caminhões locais.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <button class="carrossel-btn btn-prev" aria-label="Slide Anterior">❮</button>
+                    <button class="carrossel-btn btn-next" aria-label="Próximo Slide">❯</button>
+
+                    <div class="carrossel-indicadores">
+                        <button class="indicador ativa" aria-label="Ir para slide 1" data-slide="0"></button>
+                        <button class="indicador" aria-label="Ir para slide 2" data-slide="1"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="multimidia-titulo">
+            <div class="container">
+                <div class="secao-header">
+                    <h2 id="multimidia-titulo">Espaço Multimídia</h2>
+                    <p>Aprofunde seu conhecimento com mídias e materiais integrados de fontes científicas.</p>
+                </div>
+                <div class="multimidia-grid">
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="Entendendo_o_Biogás.mp4" title="Vídeo Educativo: Ciclo do Biogás" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <aside class="recursos-complementares" aria-label="Recursos Didáticos Extras">
+                        <h3>Materiais de Apoio Acadêmico</h3>
+                        <ul class="lista-recursos">
+                            <li>
+                                <span class="badge-midia">PODCAST</span>
+                                <strong>Minuto da Terra: Economia Circular</strong>
+                                <p>Uma conversa de 10 minutos detalhando a bioquímica das bactérias metanogênicas.</p>
+                            </li>
+                            <li>
+                                <span class="badge-midia">PDF</span>
+                                <strong>Cartilha da Embrapa Biogás</strong>
+                                <p>Guia prático com dimensionamento de biodigestores para pequenas propriedades.</p>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucoes" class="secao" aria-labelledby="solucoes-titulo">
+            <div class="container">
+                <div class="secao-header">
+                    <h2>Estratégias e Soluções Tecnológicas</h2>
+                    <p>Como aplicar a engenharia verde para otimizar os sistemas bioenergéticos no ecossistema rural?</p>
+                </div>
+                <div id="grid-solucoes" class="cards-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="faq-titulo">
+            <div class="container container-restrito">
+                <div class="secao-header">
+                    <h2 id="faq-titulo">Perguntas Frequentes (FAQ)</h2>
+                    <p>Esclareça as dúvidas mais comuns sobre processos de digestão anaeróbia e cogeração.</p>
+                </div>
+
+                <div class="acordeao">
+                    <div class="acordeao-item">
+                        <button class="acordeao-gatilho" aria-expanded="false" aria-controls="faq-r1">
+                            <span>O que resta dentro do biodigestor após a retirada do gás?</span>
+                            <span class="icone-acordeao">➕</span>
+                        </button>
+                        <div id="faq-r1" class="acordeao-conteudo" hidden>
+                            <p>Resta o <strong>biofertilizante</strong> líquido e uma parte sólida estabilizada. Esse material é riquíssimo em macro e micronutrientes orgânicos (Nitrogênio, Fósforo, Potássio) que podem ser devolvidos diretamente ao solo agrícola sem os riscos de contaminação biológica dos dejetos frescos.</p>
+                        </div>
+                    </div>
+
+                    <div class="acordeao-item">
+                        <button class="acordeao-gatilho" aria-expanded="false" aria-controls="faq-r2">
+                            <span>O biogás exala cheiro ruim ao ser queimado?</span>
+                            <span class="icone-acordeao">➕</span>
+                        </button>
+                        <div id="faq-r2" class="acordeao-conteudo" hidden>
+                            <p>Não. Embora o dejeto bruto tenha forte odor, no biodigestor as bactérias consomem a matéria orgânica volátil. Antes da queima, o gás passa por filtros de dessulfurização que removem o Gás Sulfídrico ($H_2S$). A queima final libera vapor d'água e $CO_2$ totalmente inodoros.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-reflexao" aria-labelledby="reflexao-titulo">
+            <div class="container">
+                <h2 id="reflexao-titulo">O Futuro Sustentável começa na sua Investigação</h2>
+                <p>O biogás prova que, na natureza, nada se perde e tudo se transforma em recurso valioso. Olhando para a sua comunidade urbana ou rural: quais resíduos hoje considerados lixo poderiam estar gerando soluções limpas?</p>
+                <a href="#interatividade" class="btn btn-primary btn-larga">Praticar Novamente no Simulador</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-principal">
+        <div class="container rodape-grid">
+            <div class="rodape-col">
+                <h4>Sobre o Projeto</h4>
+                <p>Plataforma de Metodologia Ativa desenvolvida para fomento da educação científica, tecnológica e ambiental nas matrizes do ensino contemporâneo.</p>
+            </div>
+            <div class="rodape-col">
+                <h4>Autoria</h4>
+                <p>Yasmin Cristina Costa Mendes.</p>
+            </div>
+            <div class="rodape-col">
+                <h4>Conecte-se</h4>
+                <div class="redes-sociais">
+                    <a href="#" aria-label="Acessar nosso repositório de códigos">GitHub</a>
+                    <a href="#" aria-label="Ver vídeos institucionais">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="rodape-direitos">
+            <p>&copy; 2026 BioEnergia Escolar. Conteúdo sob licença Creative Commons BY-NC.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
